@@ -1,0 +1,11 @@
+name: memexia-agent-memory
+version: 1.0.0
+description: "Memexia Agent Memory — agent's own observations + operational state, isolated from user knowledge. Mirrors built-in memory writes to Memexia STM, exposes recall/save/move/supersede/remove tools, regenerates MEMORY.md/USER.md from Memexia at session start as a derived view."
+external_dependencies:
+  - name: memexia-router
+    description: "Memexia Router REST API (POST /api/v1/agent-memory/*) — typically running locally on port 3000"
+hooks:
+  - on_memory_write
+  - initialize
+  - prefetch
+  - system_prompt_block
